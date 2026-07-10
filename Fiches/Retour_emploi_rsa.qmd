@@ -95,16 +95,29 @@ Cette configuration est la configuration recommandée pour utiliser le cluster s
 #| eval: false
 #| echo: true
 
-# Fichier de configuration Spark
-conf <- spark_config()
-conf["spark.driver.memory"] <- "20g"
-conf["spark.executor.memory"] <- "60g"
-conf["spark.executor.cores"] <- 4
-conf["spark.executor.instances"] <- 2
-conf["spark.sql.reduction.limit"] <- 0
-conf$spark.driver.maxResultSize <- 0  
+library(sparklyr)
+library(tidyverse)
 
-sc <- spark_connect(master="yarn", config = conf)
+# Fichier de configuration Spark
+
+conf <- spark_config()
+
+conf["spark.driver.memory"] <- "16g"                          
+conf$spark.driver.maxResultSize <- 0
+conf["spark.executor.cores"] <- 2                             
+conf["spark.executor.memory"] <- "12g"
+conf["spark.executor.memoryOverhead"] <- "5g"
+conf["spark.executor.instances"] <- 5
+conf["spark.default.parallelism"] <- 20
+conf["spark.sql.shuffle.partitions"] <- 200
+conf["spark.sql.adaptive.enabled"] <- "true"
+conf["spark.sql.adaptive.coalescePartitions.enabled"] <- "true"
+conf["spark.sql.adaptive.localShuffleReader.enabled"] <- "true"
+conf["spark.sql.adaptive.skewJoin.enabled"] <- "true"
+conf["spark.sql.adaptive.skewJoin.skewedPartitionFactor"] <- 2
+conf["spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes"] <- 64L * 1024L^2
+conf["spark.locality.wait"] <- "1s"
+sc <- spark_connect(master = "yarn", config = conf)
 ```
 
 ### Python
@@ -142,14 +155,17 @@ Spark permet de pointer vers l'ensemble des tables d'un même dossier en une foi
 #| echo: true
 
 # Chemin vers les données MiDAS 
-chemin_cnaf <- "hdfs:///dataset/MiDAS_v6/Allstat/minsoc/"
+chemin_cnaf <- "hdfs:///dataset/MiDAS_v8/Allstat/minsoc_corr/"
 # Cohortes de BRSA considérées
-cohortes <- sprintf("%02d22",01:12)
+
 
 # Chargement des tables prestations et filtre sur les cohortes mensuelles considérées
-table_cnaf_totale_s <- spark_read_parquet(sc, name = "table_cnaf_totale", path = paste0(chemin_cnaf, "cnaf_indiv_*.parquet"), options = list(mergeSchema = "true"), memory = F) %>%
-  select(id_midas, RSAVERS, MTRSAVER) %>%
-  mutate(mois = DTREFFRE) %>%
+table_cnaf_totale_s <- spark_read_parquet(sc, 
+                                          path = paste0(chemin_cnaf, "cnaf_indiv_*.parquet"), 
+                                          options = list(mergeSchema = "true"), 
+                                          memory = F) %>%
+  select(id_midas, RSAVERS, MTRSAVER, DTREFFRE) %>%
+  rename(mois = DTREFFRE) %>%
   filter(mois >= as.Date("2022-01-01") & mois <= as.Date("2022-12-01"))
 
 
@@ -201,6 +217,7 @@ beneficiaires_rsa <- table_cnaf_totale_s %>%
   sdf_register("beneficiaires_rsa")
   
 tbl_cache(sc, "beneficiaires_rsa")
+
 ```
 
 ### Python
@@ -255,19 +272,22 @@ Elle ne contient que les contrats dont le salaire en DSN est bien déclarée (`Q
 #| eval: false
 #| echo: true
 
-chemin_mmo <- "C:/Users/Public/Documents/MiDAS_parquet/Vague 6/MMO/"
-MMO_2022 <- spark_read_parquet(sc, paste0(chemin_mmo, "MMO_2_2022_M6.parquet"), memory = FALSE)
-MMO_2023 <- spark_read_parquet(sc, paste0(chemin_mmo, "MMO_2_2023_M6.parquet"), memory = FALSE)
-MMO_2024 <- spark_read_parquet(sc, paste0(chemin_mmo, "MMO_2_2024_M6.parquet"), memory = FALSE)
+chemin_mmo <- "hdfs:///dataset/MiDAS_v8/MMO/"
+MMO_tot <- spark_read_parquet(sc, 
+                              paste0(chemin_mmo, "MMO_2_*_M8.parquet"), 
+                              memory = FALSE,
+                              options = list(mergeSchema = "true"))
 
 
-MMO_tot <- sdf_bind_rows(MMO_2022, MMO_2023, MMO_2024) %>% #Empiler les tables annuelles pour travailler en vectoriel
+
+MMO_tot <- MMO_tot %>% #ensemble des tables annuelles MMO empilées
+  filter((FinCTT >= as.Date("2022-01-01") | is.na(FinCTT)) & DebutCTT <= as.Date("2024-12-31")) %>%
   filter(Quali_Salaire_Base == 7) %>% # uniquement les contrats dont le salaire est bien déclaré
   mutate(FinCTT = as.Date(FinCTT), DebutCTT = as.Date(DebutCTT)) %>%
-  mutate(type_contrat = case_when(Nature %in% c("01", "09", "50", "82", "91") ~ "CDI",
-                                  Nature %in% c("02", "07", "10", "20", "21", "32", "51", "52", "80", "81", "92", "93") ~ "CDD",
-                                  Nature %in% c("03", "08") ~ "interim",
-                                  Nature %in% c("29", "53", "60", "70", "89", "90") ~ "autre",
+  mutate(type_contrat = case_when(nature %in% c("01", "09", "50", "82", "91") ~ "CDI",
+                                  nature %in% c("02", "07", "10", "20", "21", "32", "51", "52", "80", "81", "92", "93") ~ "CDD",
+                                  nature %in% c("03", "08") ~ "interim",
+                                  nature %in% c("29", "53", "60", "70", "89", "90") ~ "autre",
                                   TRUE ~ NA)) %>%
   filter(!is.na(DebutCTT)) %>%
   mutate(duree_ctt = DATEDIFF(FinCTT,DebutCTT) + 1, 
@@ -333,6 +353,7 @@ MMO_pivot <- MMO_tot %>%
          date_emploi_bit_fin = last_day(date_emploi_bit_deb)) %>%
   filter(emploi_bit == 1) # on ne conserve que les lignes contrats X mois où les contrats sont en emploi BIT
 
+
 ```
 
 ### Python
@@ -388,7 +409,6 @@ horizon_brsa <- beneficiaires_rsa %>%
   cross_join(horizon_num_s) %>% 
   mutate(date_horizon = sql("add_months(mois, horizon)"))  # calcul du mois calendaire d'horizon : si on considère un BRSA en janvier 2022, l'horizon 2 est mars 2022
 
-
 ```
 
 ### Python
@@ -437,7 +457,7 @@ ajout_mois_emploi_bit <- horizon_brsa %>%
   rename(id_midas = id_midas_x) %>%
   mutate(en_emploi = ifelse(!is.na(DebutCTT), 1, 0), # si un contrat est retrouvé, l'individu est en emploi salarié le mois d'horizon considéré
          en_emploi_durable = ifelse(!is.na(DebutCTT) & emploi_d == 1, 1, 0)) %>%
-  group_by(id_midas, KROD3, horizon) %>% # on dédoublonne : plusieurs contrats emploi BIT peuvent être retrouvés pour un individu un même mois d'horizon
+  group_by(id_midas, horizon) %>% # on dédoublonne : plusieurs contrats emploi BIT peuvent être retrouvés pour un individu un même mois d'horizon
   summarise(en_emploi = ifelse(sum(en_emploi) >= 1, 1, 0),
             en_emploi_durable = ifelse(sum(en_emploi_durable) >= 1, 1, 0)) %>%
   ungroup %>%
@@ -447,8 +467,9 @@ tbl_cache(sc, name = "ajout_mois_emploi_bit")
 
 # Ajout à la table individuelle de bénéficiaires mensuels du RSA
 table_finale <- beneficiaires_rsa %>%
-  distinct(id_midas, KROD3, mois) %>%
-  left_join(ajout_mois_emploi_bit, by = c("id_midas", "KROD3")) 
+  distinct(id_midas, mois) %>%
+  left_join(ajout_mois_emploi_bit, by = c("id_midas")) 
+
 
 ```
 
@@ -510,7 +531,7 @@ prop_re <- table_finale %>%
   collect() %>%
   arrange(mois)
 
-mois <- prop_re %>% pull(mois)
+mois <- unique(prop_re$mois)
 
 for (i in seq_along(mois)){
   c0 <- mois[i]
@@ -528,9 +549,9 @@ for (i in seq_along(mois)){
          y = "Présence en contrat salarié") +
     theme_minimal(base_size=12) +
     theme(panel.grid.minor = element_blank())
-  
-  f <- paste0(path_resultat, "taux_re_cohorte_", c0, ".png")
-  ggsave(filename = f, plot = p, width = 7, height = 4.2, dpi = 150, units = "in")
+  print(p)
+  #f <- paste0(path_resultat, "taux_re_cohorte_", c0, ".png")
+  #ggsave(filename = f, plot = p, width = 7, height = 4.2, dpi = 150, units = "in")
 }
 ```
 
@@ -581,8 +602,8 @@ Voici les étapes :
 #| echo: true
 
 # Chemin vers les données MiDAS 
-chemin_cnaf <- "C:/Users/Public/Documents/MiDAS_parquet/Vague 6/Allstat/minsoc/"
-chemin_mmo <- "C:/Users/Public/Documents/MiDAS_parquet/Vague 6/MMO/"
+chemin_cnaf <- "C:/Users/Public/Documents/MiDAS_parquet/Vague_8/Allstat/minsoc/"
+chemin_mmo <- "C:/Users/Public/Documents/MiDAS_parquet/Vague_8/MMO/"
 
 # Cohortes de BRSA considérées
 cohortes <- sprintf("%02d22",01:12)
