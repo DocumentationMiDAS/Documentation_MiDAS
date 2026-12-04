@@ -1,0 +1,5 @@
+---
+title: "Présentation de la table"
+---
+
+Cette table porte sur les nouveaux parcours d'accompagnement de France Travail, en complément de la table parcous_sisp.

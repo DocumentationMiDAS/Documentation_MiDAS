@@ -1,0 +1,12 @@
+---
+title: "Dictionnaire des variables"
+---
+
+| <br>Variables | <br>Libellé | <br>Commentaires |
+|----|----|----|
+| <br>JOURDV | <br>Date de début de validité | <br> |
+| <br>JOURFV | <br>Date de fin de validité | <br> |
+| <br>NDEM | <br>Numéro de la demande |  |
+| <br>REGION |  |  |
+| <br>ROME | <br>Code ROME | <br>[Liste des codes ROME](https://www.francetravail.org/opendata/repertoire-operationnel-des-meti.html?type=article) |
+| <br>ROMEAPL | <br>Code appelation du ROME |  |

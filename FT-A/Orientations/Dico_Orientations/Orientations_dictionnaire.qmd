@@ -1,0 +1,12 @@
+---
+title: "Dictionnaire"
+---
+
+| <br>Variables | <br>Libellé | <br>Modalités |
+|-----------------|----------------------------|---------------------------|
+| <br>REGION |  |  |
+| <br>DteDEB | <br>Date de début de validité des variables "parcours" et "referent" |  |
+| <br>DteFIN | <br>Date de fin de validité des variables "parcours" et "referent" |  |
+| <br>DteCrea | <br>Date opérationnelle de création de l'orientation |  |
+| <br>referent | <br>Type de référent | <br>**IND** / "**vide**". Indéterminé<br><br>**FT**. France Travail<br><br>**ML**. Mission Locale<br><br>**CD**. Conseil Départemental <br><br>**CE**. Cap Emploi<br><br>**CAF**. Caisse d'Allocation Familiale |
+| <br>parcours |  | <br>**IND**. Indéterminé<br><br>**PED**. Parcours Emploi Direct<br><br>**PSO**. Parcours Social<br><br>**PSP**. Parcours Socio-Professionnel |

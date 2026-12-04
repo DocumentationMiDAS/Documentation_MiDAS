@@ -2,7 +2,9 @@
 title: "Présentation de la table"
 ---
 
-Cette table permet d'identifier les personnes toujours présentes dans le FHS mais qui sont en réalité radiées pour défaut d'actualisation hybride. La fiche "Les catégories d'inscription dans le FHS" détaille comment l'utiliser.
+Cette table permet d'identifier l'ensemble des personnes présentes dans le FHS qui sont en actualisation hybride, dont celles qui sont radiées pour défaut d'actualisation hybride. Par défaut, ces personnes sont classées en catégorie A ; la fiche "Les catégories d'inscription dans le FHS" détaille comment les identifier.
+
+L'actualisation hybride concerne, d'une part, les bénéficiaires du RSA non indemnisables par France Travail dont le référent n'est ni France Travail, ni Cap Emploi (hors parcours social et catégorie d'attente), et, d'autre part, les jeunes non indemnisables par France Travail et accompagnés par la Mission Locale (hors parcours social).
 
 Les données du FHS intègrent depuis janvier 2025 des personnes qui sont radiées de France Travail dans les données de la [STMT](https://dares.travail-emploi.gouv.fr/enquete-source/les-statistiques-du-marche-du-travail) en raison d'un défaut d'actualisation. Pour identifier ces personnes, il faut utiliser la table rad_actuh qui reprend la même logique mensuelle que la table cat9_10. Cette table est composée des variables suivantes :
 
@@ -16,4 +18,10 @@ Les données du FHS intègrent depuis janvier 2025 des personnes qui sont radié
 
     -   14 : Défaut d'actualisation hybride autre
 
-Cette table est disponible depuis la vague 8 avec reprise du stock depuis janvier 2025 et est transmise de manière exhaustive à chaque vague, sans mise à jour des données passées.
+On distingue deux situations pour chaque mois :
+
+-   Le demandeur d'emploi ne s'est pas actualisé (il est comptabilisé comme sortant des listes (DES) mais est toujours inscrit car il est comptabilisé comme entrant (DEE) en M+1) : la date de radiation et le motif d'annulation sont renseignés ;
+
+-   Le demandeur d'emploi s'est actualisé (il est inscrit en fin de mois et est comptabilisé comme DEFM) : la date de radiation et le motif d'annulation ne sont pas renseignés
+
+Cette table est disponible depuis la vague 8 avec reprise du stock depuis janvier 2025 et est transmise de manière exhaustive à chaque vague, sans mise à jour des données passées. Depuis la vague 9, elle intègre l'ensemble des inscrits à France Travail qui sont dans ce mode d'actualisation, et pas seulement les défauts d'actualisation.

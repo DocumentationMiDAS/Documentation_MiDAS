@@ -1,0 +1,23 @@
+---
+title: "TYPOFF"
+---
+
+Type d'offre
+
+**A1**. CDI
+
+**A2**. Durable - 13 mois et plus
+
+**A3**. Durable - 7 à 12 mois
+
+**B1**. Temporaire - 4 à 6 mois
+
+**B2**. Temporaire - 1 à 3 mois
+
+**B3**. Intérim \> 1 mois
+
+**C1**. Occasionnel - moins d'1 mois
+
+**C2**. Occasionnel - intérim \< 1 mois
+
+**NS**. Emploi non salarié

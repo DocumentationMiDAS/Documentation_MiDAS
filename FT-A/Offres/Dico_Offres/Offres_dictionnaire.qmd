@@ -1,0 +1,15 @@
+---
+title: "Dictionnaire des variables"
+---
+
+| <br>Variables | <br>Description | <br>Modalités | <br>Commentaires |
+|:--:|:--:|:--:|:--:|
+| MOISTA | Mois d'enregistrement de l'offre |  |  |
+| IDTPOF | Identifiant de l'offre |  |  |
+| NBROF | Nombre de postes proposés par l'offre |  |  |
+| SIRET | Siret de l'entreprise qui a déposé l'offre |  |  |
+| ROME | Métier recherché |  |  |
+| COMETA | Code commune Insee de l'établissement qui a déposé l'offre |  |  |
+| TYPEXP | Unité de la durée de l'expérience | <br>A. Année <br><br> M. Mois |  |
+| DUREXP | Durée de l'expérience |  |  |
+| SALMENEST | Salaire proposé |  | <br>L'information sur la période de versement (mensuel, annuel, horaire) n'est pas disponible |

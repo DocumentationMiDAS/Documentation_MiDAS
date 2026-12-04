@@ -111,7 +111,13 @@ website:
             - href: FHS/E3_Cons/E3_Cons_presentation.qmd
             - section: "Dictionnaire"
               contents: 
-              - href: FHS/E3/Dico_FHS_E3/E3_dictionnaire.qmd        
+              - href: FHS/E3/Dico_FHS_E3/E3_dictionnaire.qmd
+        - section: "ROME"
+          contents: 
+            - href: FHS/ROME/ROME_presentation.qmd
+            - section: "Dictionnaire"
+              contents: 
+              - href: FHS/ROME/Dico_FHS_ROME/ROME_dictionnaire.qmd
          
     - title: "FT-A"
       style: "docked"
@@ -149,7 +155,22 @@ website:
             - href: FT-A/Immersions/Immersions_presentation.qmd
             - section: "Dictionnaire"
               contents: 
-              - href: FT-A/Immersions/Dico_Immersions/Immersions_dictionnaire.qmd 
+              - href: FT-A/Immersions/Dico_Immersions/Immersions_dictionnaire.qmd
+        - section: "Offres"
+          contents: 
+            - href: FT-A/Offres/Offres_presentation.qmd
+            - section: "Dictionnaire"
+              contents: 
+              - href: FT-A/Offres/Dico_Offres/Offres_dictionnaire.qmd
+              - href: FT-A/Offres/Dico_Offres/offres_variables/NATCTR.qmd
+              - href: FT-A/Offres/Dico_Offres/offres_variables/TYPCTR.qmd
+              - href: FT-A/Offres/Dico_Offres/offres_variables/TYPOFF.qmd
+        - section: "Orientations"
+          contents: 
+            - href: FT-A/Orientations/Orientations_presentation.qmd
+            - section: "Dictionnaire"
+              contents: 
+              - href: FT-A/Orientations/Dico_Orientations/Orientations_dictionnaire.qmd
               
         
             

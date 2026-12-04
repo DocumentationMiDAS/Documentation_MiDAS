@@ -1,0 +1,95 @@
+---
+title: "NATCTR"
+---
+
+Nature du contrat
+
+**CC**. CDI de chantier ou d'opération
+
+**CI**. Contrat intermittent
+
+**CU**. Contrat d'usage
+
+**EE**. Contrat d'engagement éducatif
+
+**ER**. Engagement à servir dans la réserve
+
+**E0**. Contrat insertion activité
+
+**E1**. Contrat de travail
+
+**E2**. Contrat d'apprentissage
+
+**E8**. Contrat d'accès à l'emploi
+
+**E9**. Contrat emploi solidarité
+
+**FA**. Action de formation pré-recrutement
+
+**FC**. Revenu minimum d'activité
+
+**FD**. Contrat jeune diplômé DOM
+
+**FE**. Contrat de professionnalisation jeune
+
+**FF**. Contrat de professionnalisation adulte
+
+**FG**. Contrat avenir
+
+**FH**. Contrat d'accompagnement dans l'emploi
+
+**FI**. Mesure régionale
+
+**FJ**. Contrat PACTE
+
+**FK**. 50 000 jeunes apprentis
+
+**FL**. 50 000 jeunes en professionnalisation
+
+**FM**. Action de préparation au recrutement
+
+**FP**. Prime initiative emploi
+
+**FR**. Mesure départementale
+
+**FS**. Contrat de professionnalisation
+
+**FT**. CUI-CAE
+
+**FU**. CUI-CIE
+
+**FV**. Préparation opérationnelle à l'emploi (POE)
+
+**FW**. Emploi d'avenir non marchand
+
+**FX**. Emploi d'avenir marchand
+
+**FY**. Emploi d'avenir professeur
+
+**F2**. Contrat initiative emploi
+
+**F5**. Emploi jeune
+
+**F8**. Aide dégressive employeur
+
+**F9**. Contrat jeune en entreprise
+
+**G0**. Contrat de génération
+
+**IA**. Éligibilité IAE (Insertion par l'activité économique)
+
+**I1**. Insertion par l'activité économique
+
+**I2**. Contrat de travail GEIQ
+
+**I3**. CAE insertion économique
+
+**I4**. CIE insertion par l'activité économique
+
+**I5**. CIRMA insertion par l'activité économique
+
+**NS**. Emploi non salarié
+
+**PR**. Contrat PRAB
+
+**PS**. Portage salarial

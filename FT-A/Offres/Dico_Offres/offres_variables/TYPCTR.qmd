@@ -1,0 +1,37 @@
+---
+title: "TYPCTR"
+---
+
+Type de contrat
+
+**CCE**. Profession commerciale
+
+**CDD**. Contrat à durée déterminée
+
+**CDI**. Contrat à durée indéterminée
+
+**CDS**. CDD sénior
+
+**CDU**. Contrat d'usage
+
+**CNE**. Contrat nouvelle embauche
+
+**DDI**. Contrat à durée déterminée d'insertion
+
+**DDT**. CDD tremplin
+
+**DIN**. CDI intérimaire
+
+**FRA**. Franchise
+
+**INT**. Contrat de travail intermittent
+
+**LIB**. Profession libérale
+
+**MIS**. Mission intérimaire (ou Travail intérimaire selon les périodes anciennes)
+
+**REP**. Reprise d'entreprise
+
+**SAI**. Contrat de travail saisonnier
+
+**TTI**. Contrat de travail temporaire d'insertion

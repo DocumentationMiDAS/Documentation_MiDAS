@@ -3,7 +3,7 @@ title: "France Travail - Accompagnement"
 ---
 
 ::: callout-note
-Il s'agit d'un module complémentaire auquel il est possible d'accéder à cette [page](https://cdap.casd.eu/) sous réserve de disposer au préalable d'un accès aux données MiDAS. **Ce module est uniquement constitué de tables supplémnetaires qui viennent complérer les informations déjà présentes dans le FHS**.
+Il s'agit d'un module complémentaire auquel il est possible d'accéder à cette [page](https://cdap.casd.eu/) sous réserve de disposer au préalable d'un accès aux données MiDAS. **Ce module est uniquement constitué de tables supplémentaires qui viennent compléter les informations déjà présentes dans le FHS**.
 :::
 
 Ces tables complètent les données du FHS et portent sur tout ce qui a trait à l'accompagnement des personnes inscrites :
