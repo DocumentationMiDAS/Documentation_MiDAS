@@ -2,4 +2,4 @@
 title: "Présentation de la table"
 ---
 
-Cette table renseigne sur les entretiens.
+Cette table renseigne sur les entretiens entre le DE et un conseiller France Travail.

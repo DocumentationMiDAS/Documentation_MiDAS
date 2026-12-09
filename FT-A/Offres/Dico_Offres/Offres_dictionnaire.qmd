@@ -11,5 +11,5 @@ title: "Dictionnaire des variables"
 | ROME | Métier recherché |  |  |
 | COMETA | Code commune Insee de l'établissement qui a déposé l'offre |  |  |
 | TYPEXP | Unité de la durée de l'expérience | <br>A. Année <br><br> M. Mois |  |
-| DUREXP | Durée de l'expérience |  |  |
+| DUREXP | Expérience professionnelle demandée |  | Cette variable doit être complétée par l'information présente dans TYPEXP afin de connaître son unité |
 | SALMENEST | Salaire proposé |  | <br>L'information sur la période de versement (mensuel, annuel, horaire) n'est pas disponible |

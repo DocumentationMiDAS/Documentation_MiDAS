@@ -8,8 +8,8 @@ editor:
 | <br>Variables | <br>Libellé | <br>Modalités | <br>Commentaires |
 |:--:|:--:|:--:|:--:|
 | <br>DC_AGENT_REFERENT_H | <br> Identifiant du conseiller ayant effectué l'entretien |  |  |
-| <br>DC_LBLCOMPLETMODALITEENTRETIEN |  | <br>ENTRETIEN INDIVIDUEL PHYSIQUE<br><br>ENTRETIEN COLLECTIF PHYSIQUE<br><br>ENTRETIEN VISIOCONFERENCE INFORMATION COLLECTIVE<br><br>ENTRETIEN INDIVIDUEL VISIOCONFERENCE<br><br>ENTRETIEN INDIVIDUEL TELEPHONIQUE<br><br>ECHANGE COURRIEL<br><br>ENTRETIEN INDIVIDUEL VISIOGUICHET<br><br>BILAN EN LIGNE |  |
-| <br>DC_LBLORIGINEENTRETIEN |  | <br>Origine individu (population CSP)<br><br>Origine cotraitrant<br><br>Origine conseiller<br><br>Origine DE |  |
+| <br>DC_LBLCOMPLETMODALITEENTRETIEN |  <br> Modalité d'entretien | <br>ENTRETIEN INDIVIDUEL PHYSIQUE<br><br>ENTRETIEN COLLECTIF PHYSIQUE<br><br>ENTRETIEN VISIOCONFERENCE INFORMATION COLLECTIVE<br><br>ENTRETIEN INDIVIDUEL VISIOCONFERENCE<br><br>ENTRETIEN INDIVIDUEL TELEPHONIQUE<br><br>ECHANGE COURRIEL<br><br>ENTRETIEN INDIVIDUEL VISIOGUICHET<br><br>BILAN EN LIGNE |  |
+| <br>DC_LBLORIGINEENTRETIEN | <br> Personne ayant sollicité l'entretien  | <br>Origine individu (population CSP)<br><br>Origine cotraitrant<br><br>Origine conseiller<br><br>Origine DE |  |
 | <br>DC_LBLTYPEENTRETIENAC | <br>Libellé du type d'entretien | <br> Cf. image ci-dessous |  |
 | <br>DC_MODALITECONTACT_ID | <br> Format de l'entretien réalisé | <br>R. En échange physique<br><br>T. Par téléphone<br><br>B. En ligne<br><br>W. En visioconférence<br><br>V. En visioguichet<br><br>F. En visioconférence<br><br>C. Par courriel<br><br>I. En échange physique |  |
 | <br>DC_ORIGINEENTRETIEN |  | <br>D. Origine DE<br><br>I. Origine indivdu (population CSP)<br><br>C. Origine cotraitant<br><br>F. Entretien sur flux<br><br>U. Entretien unique IDE PPAE<br><br>A. Origine conseiller |  |

@@ -2,4 +2,4 @@
 title: "Présentation de la table"
 ---
 
-Cette table porte sur les nouveaux parcours d'accompagnement de France Travail, en complément de la table parcous_sisp.
+Cette table porte sur l'orientation vers un organisme référent d'accompagnement ainsi que l'orientation vers un des trois parcours professionnel, socio-pro ou social. Elle s'organise par périodes d'orientation vers un certain référent et un certain parcours. Elle complète l'information sur le parcours d'accompagnement France Travail disponible dans la table parcous_sisp.

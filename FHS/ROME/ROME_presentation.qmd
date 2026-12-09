@@ -2,4 +2,5 @@
 title: "Présentation de la table"
 ---
 
-Cette table contient l'historicité des codes ROME.
+Cette table contient l'historique des codes ROME que le DE a successivement déclaré rechercher.
+Elle est organisée par période de recherche d'emploi associée à un certain code ROME.
