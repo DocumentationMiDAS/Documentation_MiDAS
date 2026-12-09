@@ -940,7 +940,7 @@
     "href": "FT-A/Orientations/Orientations_presentation.html",
     "title": "Présentation de la table",
     "section": "",
-    "text": "Cette table porte sur les nouveaux parcours d’accompagnement de France Travail, en complément de la table parcous_sisp.",
+    "text": "Cette table porte sur l’orientation vers un organisme référent d’accompagnement ainsi que l’orientation vers un des trois parcours professionnel, socio-pro ou social. Elle s’organise par périodes d’orientation vers un certain référent et un certain parcours. Elle complète l’information sur le parcours d’accompagnement France Travail disponible dans la table parcous_sisp.",
     "crumbs": [
       "FTA",
       "Orientations",
@@ -952,7 +952,7 @@
     "href": "FT-A/Offres/Dico_Offres/Offres_dictionnaire.html",
     "title": "Dictionnaire des variables",
     "section": "",
-    "text": "Variables\nDescription\nModalités\nCommentaires\n\n\n\n\nMOISTA\nMois d’enregistrement de l’offre\n\n\n\n\nIDTPOF\nIdentifiant de l’offre\n\n\n\n\nNBROF\nNombre de postes proposés par l’offre\n\n\n\n\nSIRET\nSiret de l’entreprise qui a déposé l’offre\n\n\n\n\nROME\nMétier recherché\n\n\n\n\nCOMETA\nCode commune Insee de l’établissement qui a déposé l’offre\n\n\n\n\nTYPEXP\nUnité de la durée de l’expérience\nA. Année  M. Mois\n\n\n\nDUREXP\nDurée de l’expérience\n\n\n\n\nSALMENEST\nSalaire proposé\n\nL’information sur la période de versement (mensuel, annuel, horaire) n’est pas disponible",
+    "text": "Variables\nDescription\nModalités\nCommentaires\n\n\n\n\nMOISTA\nMois d’enregistrement de l’offre\n\n\n\n\nIDTPOF\nIdentifiant de l’offre\n\n\n\n\nNBROF\nNombre de postes proposés par l’offre\n\n\n\n\nSIRET\nSiret de l’entreprise qui a déposé l’offre\n\n\n\n\nROME\nMétier recherché\n\n\n\n\nCOMETA\nCode commune Insee de l’établissement qui a déposé l’offre\n\n\n\n\nTYPEXP\nUnité de la durée de l’expérience\nA. Année  M. Mois\n\n\n\nDUREXP\nExpérience professionnelle demandée\n\nCette variable doit être complétée par l’information présente dans TYPEXP afin de connaître son unité\n\n\nSALMENEST\nSalaire proposé\n\nL’information sur la période de versement (mensuel, annuel, horaire) n’est pas disponible",
     "crumbs": [
       "FTA",
       "Offres",
@@ -990,7 +990,7 @@
     "href": "FT-A/FT-A_presentation.html",
     "title": "France Travail - Accompagnement",
     "section": "",
-    "text": "Note\n\n\n\nIl s’agit d’un module complémentaire auquel il est possible d’accéder à cette page sous réserve de disposer au préalable d’un accès aux données MiDAS. Ce module est uniquement constitué de tables supplémentaires qui viennent compléter les informations déjà présentes dans le FHS.\n\n\nCes tables complètent les données du FHS et portent sur tout ce qui a trait à l’accompagnement des personnes inscrites :\n\nLes mises en relation avec les entreprises (M0) ;\nLes entrants dans l’expérimentation de l’accompagnement rénové des bénéficiaires du RSA (XP_ARSA) ;\nLes entretiens (E1) ;\nLes parcours (PARCOURS_SISP) ;\nLes périodes de mise en situation en milieu professionnel (PMSMP) (Immersions).",
+    "text": "Note\n\n\n\nIl s’agit d’un module complémentaire auquel il est possible d’accéder à cette page sous réserve de disposer au préalable d’un accès aux données MiDAS. Ce module est uniquement constitué de tables supplémentaires qui viennent compléter les informations déjà présentes dans le FHS.\n\n\nCes tables complètent les données du FHS et portent sur tout ce qui a trait à l’accompagnement des personnes inscrites :\n\nLes mises en relation avec les entreprises (M0) ;\nLes entrants dans l’expérimentation de l’accompagnement rénové des bénéficiaires du RSA (XP_ARSA) ;\nLes entretiens (E1) ;\nLes parcours (PARCOURS_SISP) ;\nLes périodes de mise en situation en milieu professionnel (PMSMP) (Immersions) ;\nLes offres d’emploi collectées par France Travail (Offres) ;\nLes orientations vers un référent et un parcours d’accompagnement (Orientations).",
     "crumbs": [
       "FTA",
       "Présentation",
@@ -1002,7 +1002,7 @@
     "href": "FT-A/M0/Dico_M0/M0_dictionnaire.html",
     "title": "Dictionnaire des variables",
     "section": "",
-    "text": "Variables\nLibellé\nCommentaires\n\n\n\n\nNUMOFR\nNuméro de l’offre\n\n\n\nDATMER\nDate de la mise en relation",
+    "text": "Variables\nLibellé\nCommentaires\n\n\n\n\nNUMOFR\nNuméro de l’offre d’emploi associée à la mise en relation le cas échéant\n A apparier avec la table des offres d’emploi\n\n\nDATMER\nDate de la mise en relation",
     "crumbs": [
       "FTA",
       "M0",
@@ -1027,7 +1027,7 @@
     "href": "FT-A/E1/Dico_E1/E1_dictionnaire.html",
     "title": "Dictionnaire des variables",
     "section": "",
-    "text": "Variables\nLibellé\nModalités\nCommentaires\n\n\n\n\nDC_AGENT_REFERENT_H\n Identifiant du conseiller ayant effectué l’entretien\n\n\n\n\nDC_LBLCOMPLETMODALITEENTRETIEN\n\nENTRETIEN INDIVIDUEL PHYSIQUEENTRETIEN COLLECTIF PHYSIQUEENTRETIEN VISIOCONFERENCE INFORMATION COLLECTIVEENTRETIEN INDIVIDUEL VISIOCONFERENCEENTRETIEN INDIVIDUEL TELEPHONIQUEECHANGE COURRIELENTRETIEN INDIVIDUEL VISIOGUICHETBILAN EN LIGNE\n\n\n\nDC_LBLORIGINEENTRETIEN\n\nOrigine individu (population CSP)Origine cotraitrantOrigine conseillerOrigine DE\n\n\n\nDC_LBLTYPEENTRETIENAC\nLibellé du type d’entretien\n Cf. image ci-dessous\n\n\n\nDC_MODALITECONTACT_ID\n Format de l’entretien réalisé\nR. En échange physiqueT. Par téléphoneB. En ligneW. En visioconférenceV. En visioguichetF. En visioconférenceC. Par courrielI. En échange physique\n\n\n\nDC_ORIGINEENTRETIEN\n\nD. Origine DEI. Origine indivdu (population CSP)C. Origine cotraitantF. Entretien sur fluxU. Entretien unique IDE PPAEA. Origine conseiller\n\n\n\nKD_DATEENTRETIEN\nDate de réalisation de l’entretien\n\n\n\n\nKC_TYPEENTRETIENAC_ID\nType d’entretien\n Cf. image ci-dessous\n\n\n\n\nModalités de KC_TYPEENTRETIENAC_ID :",
+    "text": "Variables\nLibellé\nModalités\nCommentaires\n\n\n\n\nDC_AGENT_REFERENT_H\n Identifiant du conseiller ayant effectué l’entretien\n\n\n\n\nDC_LBLCOMPLETMODALITEENTRETIEN\n Modalité d’entretien\nENTRETIEN INDIVIDUEL PHYSIQUEENTRETIEN COLLECTIF PHYSIQUEENTRETIEN VISIOCONFERENCE INFORMATION COLLECTIVEENTRETIEN INDIVIDUEL VISIOCONFERENCEENTRETIEN INDIVIDUEL TELEPHONIQUEECHANGE COURRIELENTRETIEN INDIVIDUEL VISIOGUICHETBILAN EN LIGNE\n\n\n\nDC_LBLORIGINEENTRETIEN\n Personne ayant sollicité l’entretien\nOrigine individu (population CSP)Origine cotraitrantOrigine conseillerOrigine DE\n\n\n\nDC_LBLTYPEENTRETIENAC\nLibellé du type d’entretien\n Cf. image ci-dessous\n\n\n\nDC_MODALITECONTACT_ID\n Format de l’entretien réalisé\nR. En échange physiqueT. Par téléphoneB. En ligneW. En visioconférenceV. En visioguichetF. En visioconférenceC. Par courrielI. En échange physique\n\n\n\nDC_ORIGINEENTRETIEN\n\nD. Origine DEI. Origine indivdu (population CSP)C. Origine cotraitantF. Entretien sur fluxU. Entretien unique IDE PPAEA. Origine conseiller\n\n\n\nKD_DATEENTRETIEN\nDate de réalisation de l’entretien\n\n\n\n\nKC_TYPEENTRETIENAC_ID\nType d’entretien\n Cf. image ci-dessous\n\n\n\n\nModalités de KC_TYPEENTRETIENAC_ID :",
     "crumbs": [
       "FTA",
       "E1",
@@ -1040,7 +1040,7 @@
     "href": "FT-A/E1/E1_presentation.html",
     "title": "Présentation de la table",
     "section": "",
-    "text": "Cette table renseigne sur les entretiens.",
+    "text": "Cette table renseigne sur les entretiens entre le DE et un conseiller France Travail.",
     "crumbs": [
       "FTA",
       "E1",
@@ -1065,7 +1065,7 @@
     "href": "FT-A/M0/M0_presentation.html",
     "title": "Présentation de la table",
     "section": "",
-    "text": "Cette table renseigne sur les mises en relation avec les entreprises.",
+    "text": "Cette table renseigne sur les mises en relation par un conseiller France Travail entre les demandeurs d’emploi et les entreprises.",
     "crumbs": [
       "FTA",
       "M0",
@@ -1813,7 +1813,7 @@
     "href": "FHS/ROME/ROME_presentation.html",
     "title": "Présentation de la table",
     "section": "",
-    "text": "Cette table contient l’historicité des codes ROME.",
+    "text": "Cette table contient l’historique des codes ROME que le DE a successivement déclaré rechercher. Elle est organisée par période de recherche d’emploi associée à un certain code ROME.",
     "crumbs": [
       "FHS",
       "ROME",
