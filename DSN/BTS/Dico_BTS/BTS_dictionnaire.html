@@ -284,10 +284,10 @@ ul.task-list li input[type="checkbox"] {
 
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 3%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 70%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -311,31 +311,75 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: center;"></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">NBHEUR</td>
-<td style="text-align: center;">Nombre d’heures travaillées</td>
+<td style="text-align: center;"><br>ident_bts</td>
+<td style="text-align: center;"><br>Identifiant du salarié sur l’année</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
+<td style="text-align: center;">Regroupe les différents postes occupés par une même personne au cours d’une même année</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">S_BRUT</td>
-<td style="text-align: center;">Montant du salaire brut</td>
+<td style="text-align: center;"><br>NBHEUR</td>
+<td style="text-align: center;"><br>Nombre d’heures travaillées</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">S_NET</td>
-<td style="text-align: center;">Montant du salaire net</td>
+<td style="text-align: center;"><br>quali_bts</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Cf. image ci-dessous</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><br>qualite_sismmo</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Cf. image ci-dessous</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><br>S_BRUT</td>
+<td style="text-align: center;"><br>Montant du salaire brut</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Il s’agit du total des rémunérations en espèces ou nature : salaire de base, primes, heures supplémentaires, avantages en nature, indemnisés de rupture de contrat supérieures aux indemnités légales ou conventionnelles, épargne salariale, sommes versées par un tiers, actions et stock-options, indemnités de congés payés. Cela exclut les revenus de remplacement (maladie, activité partielle…), les congés individuels de formation et les autres éléments de rémunération</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><br>S_NET</td>
+<td style="text-align: center;"><br>Montant du salaire net</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="even">
-<td style="text-align: center;">Siret</td>
+<tr class="odd">
+<td style="text-align: center;"><br>siren</td>
+<td style="text-align: center;"><br>Identifiant unique du lieu de travail</td>
 <td style="text-align: center;"></td>
+<td style="text-align: center;">L’unité légale (entreprise ou administration) à laquelle appartient l’établissement où le salarié travaille physiquement</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><br>siren_empl</td>
+<td style="text-align: center;"><br>Identifiant unique de l’entreprise employeur</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><p><br>L’unité légale (entreprise ou administration) qui détient le contrat de travail et verse la rémunération.</p>
+<p><br> Dans la grande majorité des cas, le SIREN et le SIREN_EMPL sont identiques mais ils diffèrent dans ces situations :</p>
+<ul>
+<li><p><strong>L’intérim :</strong> <code>SIREN_EMPL</code> correspond à l’agence d’intérim (l’employeur juridique qui établit la fiche de paie), tandis que <code>SIREN</code> et <code>SIRET</code> désignent l’entreprise utilisatrice et l’établissement où la mission est effectuée.</p></li>
+<li><p><strong>Les mises à disposition et détachements :</strong> un salarié ou un agent public payé par une entité d’origine (<code>SIREN_EMPL</code>) mais mis à disposition d’une autre structure (<code>SIREN</code> / <code>SIRET</code>).</p></li>
+<li><p><strong>Les groupements d’employeurs ou certains montages intra-groupes :</strong> lorsque la gestion administrative et salariale est portée par une entité dédiée distincte de l’entité opérationnelle d’accueil.</p></li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><br>siret</td>
+<td style="text-align: center;"><br>Identifiant unique de l’établissement</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Etablissement géographique précis où s’exerce l’emploi</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><br>siret_utilisateur</td>
+<td style="text-align: center;"><br>Identifiant unique de l’établissement dans lequel le salarié effectue sa mission d’intérim</td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 </tr>
 </tbody>
 </table>
+<p>Pour les indicatrices de qualité <em>quali_bts</em> et <em>qualite_sismmo</em>, la majorité des lignes sont codées en 0, ce qui signifie que l’information est d’une qualité parfaite, car elle repose sur le NIR. Pour les autres modalités :</p>
+<p><img src="images/clipboard-2688820603.png" class="img-fluid"></p>
 
 
 
