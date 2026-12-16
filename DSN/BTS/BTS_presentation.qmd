@@ -2,4 +2,20 @@
 title: "Présentation de la table"
 ---
 
-Les données BTS permettent de compléter les données MMO, notamment par l'ajout du nombre d'heures et du salaire brut et net.
+Les données de la Base Tous Salariés (BTS) sont des données complémentaires sur l'emploi, issues de la DSN, qui fonctionnent selon une logique différente. Dans la DSN, la période élémentaire est mensuelle et se base sur l'information déclarative reçue, organisée autour des fiches de paie. Dans la BTS, les périodes élémentaires sont agrégées entre elles si elles ont strictement moins de 5 jours d'écart et si, pour le même salarié, les variables suivantes sont identiques :
+
+-   SIRET : identifiant unique de l'établissement employeur (un **établissement** est une unité de production géographiquement unique et qui est rattachée à une entreprise) ;
+
+-   PCS (ou le grade pour les salariés de la fonction publique) ;
+
+-   Type de contrat ;
+
+-   SIRET du lieu de travail ;
+
+-   SIRET utilisateur : identifiant unique de l'établissement dans lequel le salarié effectue sa mission d'intérim (variable Siret_UT dans la DSN, siret_utilisateur dans la BTS)
+
+-   Quotité ;
+
+-   Unité de mesure du temps de travail
+
+La BTS repose sur le concept de base de **poste**, qui correspond au cumul des périodes d'emploi d'un salarié dans un même établissement. Dans MiDAS, le poste est donc identifié par le couple ID_MIDAS-SIRET ; par exemple, un salarié ayant été employé dans deux établissements différents au cours de l'année se retrouve dans deux postes différents. La période principale est celle qui possède la rémunération la plus élevée et détermine les variables qualitatives retenues (comme la PCS), alors que les variables quantitatives (salaire, durée de travail, nombre d'heures...) reposent sur l'addition de chacune des périodes. Les fichiers BTS sont dédoublonnés au niveau salarié-poste (variable *ident_bts*) ; la ligne unique retenue pour chaque salarié est celle du poste principal, qui est déterminé pour chaque salarié à partir du poste ayant le salaire net le plus élevé au cours de l'année. Les variables sur le nombre d'heures (NBHEUR) et les rémunérations (S_BRUT et S_NET) sont également agrégées sur la base de la variable *ident_s*.

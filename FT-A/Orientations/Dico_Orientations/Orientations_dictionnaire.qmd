@@ -1,9 +1,9 @@
 ---
-title: "Dictionnaire"
+title: "Dictionnaire des variables"
 ---
 
 | <br>Variables | <br>Libellé | <br>Modalités |
-|-----------------|----------------------------|---------------------------|
+|------------------|----------------------------|---------------------------|
 | <br>REGION |  |  |
 | <br>DteDEB | <br>Date de début de validité des variables "parcours" et "referent" |  |
 | <br>DteFIN | <br>Date de fin de validité des variables "parcours" et "referent" |  |

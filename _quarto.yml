@@ -171,6 +171,12 @@ website:
             - section: "Dictionnaire"
               contents: 
               - href: FT-A/Orientations/Dico_Orientations/Orientations_dictionnaire.qmd
+        - section: "REFCOR"
+          contents: 
+            - href: FT-A/REFCOR/REFCOR_presentation.qmd
+            - section: "Dictionnaire"
+              contents: 
+              - href: FT-A/REFCOR/Dico_REFCOR/REFCOR_dictionnaire.qmd
               
         
             

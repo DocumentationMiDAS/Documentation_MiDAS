@@ -1,0 +1,10 @@
+---
+title: "Dictionnaire des variables"
+---
+
+| <br>Variables | <br>Libellé | <br>Modalités |
+|:----------------:|:-------------------------:|:------------------------:|
+| <br>MOISTA | Mois statistique |  |
+| <br>REF_SIMU | Type de référent | <br>**IND** / "**vide**". Indéterminé<br><br>**FT**. France Travail<br><br>**ML**. Mission Locale<br><br>**CD**. Conseil Départemental <br><br>**CE**. Cap Emploi<br><br>**CAF**. Caisse d'Allocation Familiale |
+| <br>REGION |  |  |
+|  |  |  |

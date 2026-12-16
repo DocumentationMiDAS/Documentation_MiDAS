@@ -1,0 +1,5 @@
+---
+title: "Présentation de la table"
+---
+
+La table REFCOR complète la table Orientations sur le type d'organisme référent au T1 2025, pour les personnes inscrites au 31 décembre 2024 et qui ne sont pas présentes dans la table Orientations.

@@ -16,7 +16,7 @@ Ces tables complètent les données du FHS et portent sur tout ce qui a trait à
 
 -   Les **parcours ([PARCOURS_SISP](Parcours_sisp/Parcours_sisp_presentation.html))** ;
 
--   Les **périodes de mise en situation en milieu professionnel (PMSMP) ([Immersions](Immersions/Immersions_presentation.html))** ;
+-   Les **immersions en entreprise ([Immersions](Immersions/Immersions_presentation.html))** ;
 
 -   Les **offres d'emploi collectées par France Travail ([Offres](Offres/Offres_presentation.html))** ;
 
